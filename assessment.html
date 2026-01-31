@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ORIEN — Real-World IQ Assessment</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- GATE: prevent direct access -->
+  <script>
+    if (!sessionStorage.getItem("orien_started")) {
+      window.location.href = "index.html";
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- ORIEN BRAND (MINIMAL) -->
+  <header class="brand-header">
+    <img src="orien.png" alt="ORIEN logo" class="brand-logo">
+    <span class="brand-name">ORIEN</span>
+  </header>
+
+  <!-- MAIN ASSESSMENT -->
+  <main class="container">
+    <section class="card">
+
+      <!-- META -->
+      <div class="meta">
+        <span id="progress">Question 1 of 6</span>
+        <span id="timer">⏱ 10s</span>
+      </div>
+
+      <!-- INSTRUCTION -->
+      <p class="note" style="margin-bottom:16px;">
+        Answer instinctively. This assessment reflects real-world thinking,
+        not textbook intelligence.
+      </p>
+
+      <!-- QUESTION -->
+      <h2 id="question">
+        <!-- injected by assessment.js -->
+      </h2>
+
+      <!-- OPTIONS -->
+      <div class="options">
+        <button class="option" aria-label="Option A"></button>
+        <button class="option" aria-label="Option B"></button>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="assessment.js"></script>
+</body>
+
+</html>

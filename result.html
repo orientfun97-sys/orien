@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ORIEN — Your Cognitive Profile</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ORIEN BRAND -->
+  <header class="brand-header">
+    <img src="orien.png" alt="ORIEN logo" class="brand-logo">
+    <span class="brand-name">ORIEN</span>
+  </header>
+
+  <!-- RESULT -->
+  <main class="container wide">
+    <section class="card">
+
+      <span class="hero-label">Assessment Result</span>
+
+      <h1>Your Real-World IQ</h1>
+      <p class="subtitle">
+        This score reflects how you handled everyday situations
+        involving judgment, awareness, and time pressure.
+      </p>
+
+      <!-- SCORE -->
+      <div style="margin:32px 0;">
+        <h2 id="score" style="font-size:42px;"></h2>
+
+        <div class="progress-wrap" style="margin-top:16px;">
+          <div class="progress-bar" id="scoreBar"></div>
+        </div>
+      </div>
+
+      <!-- INTERPRETATION -->
+      <div id="interpretation"></div>
+
+      <!-- FOOT NOTE -->
+      <p class="note">
+        ORIEN measures practical intelligence, not academic knowledge.
+        There are no right or wrong types — only patterns.
+      </p>
+
+      <!-- ACTION -->
+      <div class="cta-group" style="margin-top:36px;">
+        <a href="index.html" class="primary-btn"
+           onclick="sessionStorage.removeItem('orien_started')">
+          Retake Assessment
+        </a>
+        <span class="cta-note">Questions change every time</span>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    const score = Number(localStorage.getItem("orien_iq_score"));
+
+    const scoreEl = document.getElementById("score");
+    const barEl = document.getElementById("scoreBar");
+    const interpEl = document.getElementById("interpretation");
+
+    if (!score && score !== 0) {
+      window.location.href = "index.html";
+    }
+
+    scoreEl.textContent = score + "/100";
+    barEl.style.width = score + "%";
+
+    let message = "";
+
+    if (score >= 85) {
+      message = `
+        <h3>High Practical Intelligence</h3>
+        <p>
+          You respond effectively under real-world pressure.
+          Your decisions balance speed and judgment well.
+        </p>
+      `;
+    } else if (score >= 65) {
+      message = `
+        <h3>Above-Average Awareness</h3>
+        <p>
+          You generally make sensible choices,
+          though some situations may cause hesitation or risk.
+        </p>
+      `;
+    } else if (score >= 45) {
+      message = `
+        <h3>Average Real-World IQ</h3>
+        <p>
+          Your decisions are reasonable,
+          but consistency under pressure can improve.
+        </p>
+      `;
+    } else {
+      message = `
+        <h3>Needs Improvement</h3>
+        <p>
+          You may benefit from slowing down
+          and evaluating everyday choices more carefully.
+        </p>
+      `;
+    }
+
+    interpEl.innerHTML = message;
+  </script>
+
+</body>
+</html>
